@@ -1,0 +1,100 @@
+:root {
+  /* Vibrant Sunlit Tropical Storybook Palette (Nintendo / Sago Mini inspired, eye-friendly) */
+  --color-bg: #E7F6FF;
+  --color-bg-deep: #BFE8FF;
+  --color-card: #FFFFFF;
+  --color-accent: #FF6E42;
+  --color-accent-dark: #D64B22;
+  --color-success: #2CB67D;
+  --color-success-dark: #1E8E5F;
+  --color-sun: #FFCA3A;
+  --color-sun-dark: #D99B00;
+  --color-sea: #18A4BC;
+  --color-sea-deep: #0E7994;
+  --color-ink: #1F2E3D;
+  --color-ink-soft: #4F657A;
+  --color-border: #CFE7F5;
+
+  /* Typography */
+  --font-display: 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --font-ui: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Elevation & Radius */
+  --radius-card: 28px;
+  --radius-pill: 9999px;
+  --shadow-soft: 0 12px 30px rgba(14, 121, 148, 0.16);
+  --shadow-toy: 0 6px 0 rgba(31, 46, 61, 0.14), 0 14px 28px rgba(14, 121, 148, 0.18);
+}
+
+/* Tactile 3D Toy Push-Buttons */
+.btn-toy-coral {
+  background: linear-gradient(180deg, #FF885E 0%, #FF6B3D 100%);
+  color: #FFFFFF;
+  box-shadow: 0 5px 0 #CC481F, 0 10px 20px rgba(204, 72, 31, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.btn-toy-coral:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #CC481F, 0 4px 10px rgba(204, 72, 31, 0.25);
+}
+
+.btn-toy-sun {
+  background: linear-gradient(180deg, #FFE066 0%, #FFC42E 100%);
+  color: #2B2108;
+  box-shadow: 0 5px 0 #D49200, 0 10px 20px rgba(212, 146, 0, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.btn-toy-sun:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #D49200, 0 4px 10px rgba(212, 146, 0, 0.2);
+}
+
+.btn-toy-mint {
+  background: linear-gradient(180deg, #43D695 0%, #26B579 100%);
+  color: #FFFFFF;
+  box-shadow: 0 5px 0 #198457, 0 10px 20px rgba(25, 132, 87, 0.26), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.btn-toy-mint:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #198457, 0 4px 10px rgba(25, 132, 87, 0.2);
+}
+
+.btn-toy-cloud {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--color-ink);
+  box-shadow: 0 4px 0 rgba(14, 121, 148, 0.18), 0 8px 18px rgba(14, 121, 148, 0.14), inset 0 2px 0 #FFFFFF;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.btn-toy-cloud:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(14, 121, 148, 0.2);
+}
+
+/* Age-tiered touch ergonomics */
+.touch-tier-1 {
+  min-width: 96px;
+  min-height: 96px;
+}
+
+.touch-tier-2 {
+  min-width: 72px;
+  min-height: 72px;
+}
+
+.touch-tier-3 {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
