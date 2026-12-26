@@ -19,7 +19,7 @@
     {
       "binding": "DB",
       "database_name": "sapa-pulau-db",
-      "database_id": "local-dev-placeholder",
+      "database_id": "50a70db2-a62b-4824-867f-2fcfd5f7361e",
       "migrations_dir": "migrations"
     }
   ]
