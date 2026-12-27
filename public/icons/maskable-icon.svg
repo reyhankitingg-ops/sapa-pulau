@@ -1,29 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
-  <rect width="120" height="120" fill="#FAF6EE" />
-  <g transform="translate(15, 15) scale(0.75)">
-    <path
-      d="M28 84C17 84 10 75 10 64C10 54 17 46 27 45C31 31 44 22 60 22C78 22 92 34 94 50C104 52 110 60 110 69C110 79 102 86 92 86H52L36 98L39 84H28Z"
-      fill="#FFFDF8"
-      stroke="#7BA7BC"
-      stroke-width="4"
-      stroke-linejoin="round"
-    />
-    <circle cx="86" cy="40" r="8" fill="#E9B85B" />
-    <path
-      d="M22 72C34 67 46 67 58 72C70 77 82 77 96 72"
-      stroke="#7BA7BC"
-      stroke-width="4"
-      stroke-linecap="round"
-    />
-    <path d="M66 72C70 61 84 61 89 72Z" fill="#6B9080" />
-    <path d="M32 68L45 55L56 68H32Z" fill="#D97757" />
-    <path d="M45 55V45L54 55H45Z" fill="#E9B85B" />
-    <path d="M28 68H60L55 75H33L28 68Z" fill="#D97757" />
-    <path
-      d="M52 80C56 84 64 84 68 80"
-      stroke="#2F2A26"
-      stroke-width="3.5"
-      stroke-linecap="round"
-    />
+  <defs>
+    <linearGradient id="spm-sky" x1="60" y1="0" x2="60" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E9FF2" />
+      <stop offset="55%" stop-color="#58D2FF" />
+      <stop offset="100%" stop-color="#CCF6FF" />
+    </linearGradient>
+    <linearGradient id="spm-sea" x1="60" y1="74" x2="60" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1CC2DC" />
+      <stop offset="100%" stop-color="#0B6D94" />
+    </linearGradient>
+    <linearGradient id="spm-sun" x1="88" y1="18" x2="88" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF28A" />
+      <stop offset="100%" stop-color="#FFB703" />
+    </linearGradient>
+    <linearGradient id="spm-island" x1="56" y1="54" x2="56" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#48D978" />
+      <stop offset="100%" stop-color="#1F944C" />
+    </linearGradient>
+    <linearGradient id="spm-hull" x1="60" y1="76" x2="60" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B42" />
+      <stop offset="100%" stop-color="#C8281D" />
+    </linearGradient>
+  </defs>
+
+  <rect width="120" height="120" fill="url(#spm-sky)" />
+  <rect x="0" y="74" width="120" height="46" fill="url(#spm-sea)" />
+
+  <g transform="translate(12, 10) scale(0.8)">
+    <path d="M12 40C12 34.5 16.5 30 22 30C24 23 30 19 37 20C43 21 47 25 48 30C53 30 57 34 57 39C57 44 53 47 48 47H20C15.5 47 12 44 12 40Z" fill="#FFFFFF" opacity="0.92" />
+    <circle cx="88" cy="34" r="21" fill="#FFE066" opacity="0.32" />
+    <circle cx="88" cy="34" r="14" fill="url(#spm-sun)" />
+    <path d="M24 18L26 22L30 24L26 26L24 30L22 26L18 24L22 22L24 18Z" fill="#FFF7B2" />
+    <path d="M26 78C32 58 54 52 74 58C88 62 96 70 100 78H26Z" fill="url(#spm-island)" />
+    <path d="M78 64C76 54 78 46 82 40" stroke="#7A441A" stroke-width="4" stroke-linecap="round" />
+    <path d="M82 40C72 36 65 40 62 46" stroke="#22A857" stroke-width="4" stroke-linecap="round" />
+    <path d="M82 40C76 31 68 31 64 34" stroke="#4ADE80" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M82 40C90 34 97 37 100 43" stroke="#22A857" stroke-width="4" stroke-linecap="round" />
+    <line x1="48" y1="77" x2="48" y2="48" stroke="#5C3016" stroke-width="3" stroke-linecap="round" />
+    <line x1="66" y1="77" x2="66" y2="41" stroke="#5C3016" stroke-width="3" stroke-linecap="round" />
+    <path d="M46 51L32 72H46V51Z" fill="#FFFDF5" />
+    <path d="M64 44L50 72H64V44Z" fill="#FFF7DC" />
+    <path d="M68 48L82 72H68V48Z" fill="#FFFFFF" />
+    <rect x="66" y="40" width="11" height="4.2" rx="1" fill="#E63946" />
+    <rect x="66" y="44.2" width="11" height="4.2" rx="1" fill="#FFFFFF" />
+    <path d="M26 75H88L79 90C76 94 71 95 65 95H45C39 95 34 93 31 89L26 75Z" fill="url(#spm-hull)" stroke="#FFE066" stroke-width="3" stroke-linejoin="round" />
+    <circle cx="48" cy="84" r="3" fill="#FFF3B0" />
+    <circle cx="62" cy="84" r="3" fill="#FFF3B0" />
+    <path d="M12 92C28 84 44 98 62 92C80 86 96 98 110 92" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9" />
   </g>
 </svg>
