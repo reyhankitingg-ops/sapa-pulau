@@ -1,4 +1,4 @@
-import { useMemo, useState, type JSX } from 'react';
+import { useEffect, useMemo, useState, type JSX } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen,
@@ -44,6 +44,7 @@ export interface IslandMapPageProps {
   onPlayLevel: (regionId: RegionId, levelNumber: number) => void;
   onPlayPuzzle?: (target: PuzzleLaunchTarget) => void;
   completedPuzzles?: Record<string, number>;
+  initialFocusedRegionId?: RegionId | null;
   onOpenStickers: () => void;
   onOpenParent: () => void;
   onSwitchProfile: () => void;
@@ -97,6 +98,7 @@ export function IslandMapPage({
   onPlayLevel,
   onPlayPuzzle,
   completedPuzzles = {},
+  initialFocusedRegionId = null,
   onOpenStickers,
   onOpenParent,
   onSwitchProfile,
@@ -127,9 +129,32 @@ export function IslandMapPage({
 
   const unlockedSet = useMemo(() => new Set<RegionId>(unlockedRegions), [unlockedRegions]);
 
+  const latestTargetRegionIdx = useMemo(() => {
+    if (initialFocusedRegionId && unlockedSet.has(initialFocusedRegionId)) {
+      const idx = REGIONS.findIndex((r) => r.id === initialFocusedRegionId);
+      if (idx >= 0) return idx;
+    }
+    // Prefer the highest unlocked island that isn't finished yet; otherwise the highest unlocked island.
+    let highestUnlockedIdx = 0;
+    for (let i = 0; i < REGIONS.length; i++) {
+      const region = REGIONS[i];
+      if (!unlockedSet.has(region.id)) continue;
+      highestUnlockedIdx = i;
+      const doneCount = (tierProgress.completedLevels[String(region.id)] ?? []).length;
+      if (doneCount < levelsPerRegion) {
+        return i;
+      }
+    }
+    return highestUnlockedIdx;
+  }, [initialFocusedRegionId, unlockedSet, tierProgress.completedLevels, levelsPerRegion]);
+
   const [selectedRegionId, setSelectedRegionId] = useState<RegionId | null>(null);
-  const [focusedRegionIdx, setFocusedRegionIdx] = useState<number>(0);
+  const [focusedRegionIdx, setFocusedRegionIdx] = useState<number>(latestTargetRegionIdx);
   const [lockedRegionId, setLockedRegionId] = useState<RegionId | null>(null);
+
+  useEffect(() => {
+    setFocusedRegionIdx(latestTargetRegionIdx);
+  }, [profile?.id, ageTier, latestTargetRegionIdx]);
 
   const activeRegion = REGIONS[focusedRegionIdx] ?? REGIONS[0];
 

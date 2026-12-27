@@ -269,11 +269,13 @@ export function SlideBoatPuzzle({
   level,
   language,
   onExit,
+  onNext,
   onComplete,
 }: {
   level: SlideBoatLevelSpec;
   language: Language;
   onExit: () => void;
+  onNext?: () => void;
   onComplete: (starsEarned: number) => void;
 }): JSX.Element {
   const isId = language === 'id';
@@ -691,7 +693,7 @@ export function SlideBoatPuzzle({
                 </button>
                 <button
                   type="button"
-                  onClick={() => onExit()}
+                  onClick={() => (onNext ?? onExit)()}
                   className="btn-toy-mint flex-1 py-3.5 rounded-2xl text-base font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
                 >
                   <Sparkles className="w-5 h-5" />

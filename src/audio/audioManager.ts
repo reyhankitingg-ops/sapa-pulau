@@ -251,8 +251,12 @@ export class AudioManager {
       const audio = new Audio();
       this.activeVoiceAudio = audio;
 
-      const onEnded = () => finish(true);
+      const onEnded = () => {
+        if (settled) return;
+        finish(true);
+      };
       const onError = () => {
+        if (settled) return;
         idx += 1;
         if (idx < candidates.length && token === this.speechToken) {
           audio.src = candidates[idx];

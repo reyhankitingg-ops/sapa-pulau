@@ -16,13 +16,16 @@ export function UnifiedPuzzlePlayer({
   resolved,
   language,
   onExit,
+  onNext,
   onComplete,
 }: {
   resolved: ResolvedPuzzleSpec;
   language: Language;
   onExit: () => void;
+  onNext?: () => void;
   onComplete: (starsEarned: number) => void;
 }): JSX.Element {
+  const handleNext = onNext ?? onExit;
   switch (resolved.kind) {
     case 'baby-sound':
       return (
@@ -30,6 +33,7 @@ export function UnifiedPuzzlePlayer({
           level={resolved.spec}
           language={language}
           onExit={onExit}
+          onNext={handleNext}
           onComplete={onComplete}
         />
       );
@@ -39,6 +43,7 @@ export function UnifiedPuzzlePlayer({
           level={resolved.spec}
           language={language}
           onExit={onExit}
+          onNext={handleNext}
           onComplete={onComplete}
         />
       );
@@ -48,6 +53,7 @@ export function UnifiedPuzzlePlayer({
           level={resolved.spec}
           language={language}
           onExit={onExit}
+          onNext={handleNext}
           onComplete={onComplete}
         />
       );
@@ -57,6 +63,7 @@ export function UnifiedPuzzlePlayer({
           level={resolved.spec}
           language={language}
           onExit={onExit}
+          onNext={handleNext}
           onComplete={onComplete}
         />
       );
@@ -66,6 +73,7 @@ export function UnifiedPuzzlePlayer({
           level={resolved.spec}
           language={language}
           onExit={onExit}
+          onNext={handleNext}
           onComplete={onComplete}
         />
       );
@@ -75,6 +83,7 @@ export function UnifiedPuzzlePlayer({
           level={resolved.spec}
           language={language}
           onExit={onExit}
+          onNext={handleNext}
           onComplete={onComplete}
         />
       );
@@ -84,6 +93,7 @@ export function UnifiedPuzzlePlayer({
           level={resolved.spec}
           language={language}
           onExit={onExit}
+          onNext={handleNext}
           onComplete={onComplete}
         />
       );
@@ -93,6 +103,7 @@ export function UnifiedPuzzlePlayer({
           level={resolved.spec}
           language={language}
           onExit={onExit}
+          onNext={handleNext}
           onComplete={onComplete}
         />
       );
@@ -102,6 +113,7 @@ export function UnifiedPuzzlePlayer({
           level={resolved.spec}
           language={language}
           onExit={onExit}
+          onNext={handleNext}
           onComplete={onComplete}
         />
       );
@@ -111,6 +123,7 @@ export function UnifiedPuzzlePlayer({
           puzzle={resolved.spec}
           language={language}
           onExit={onExit}
+          onNext={handleNext}
           onComplete={() => onComplete(3)}
         />
       );

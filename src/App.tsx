@@ -40,6 +40,7 @@ function AppRouter(): JSX.Element {
   const [parentGateOpen, setParentGateOpen] = useState(false);
   const [unlockedStickerModal, setUnlockedStickerModal] = useState<RegionId | null>(null);
   const [completedPuzzles, setCompletedPuzzles] = useState<Record<string, number>>({});
+  const [lastFocusedRegionId, setLastFocusedRegionId] = useState<RegionId | null>(null);
 
   // Pause daily play timer inside Parent Corner, Welcome Screen, or while Parent Gate is open;
   // resume automatically on Map, Stickers, and Puzzles.
@@ -128,11 +129,38 @@ function AppRouter(): JSX.Element {
   } else if (screen.name === 'play' && resolvedIslandPuzzle) {
     const rId = screen.regionId;
     const lvlNum = screen.levelNumber;
+    const maxLevels = getLevelsPerRegion(activeAgeTier);
+    const hasNextLevel = lvlNum < maxLevels;
+    const hasNextRegion = rId < 10;
+    const nextTarget: { regionId: RegionId; levelNumber: number } | null = hasNextLevel
+      ? { regionId: rId, levelNumber: lvlNum + 1 }
+      : hasNextRegion
+        ? { regionId: (rId + 1) as RegionId, levelNumber: 1 }
+        : null;
     content = (
       <UnifiedPuzzlePlayer
+        key={`${activeAgeTier}-r${rId}-l${lvlNum}`}
         resolved={resolvedIslandPuzzle}
         language={language}
-        onExit={() => setScreen({ name: 'map' })}
+        onExit={() => {
+          setLastFocusedRegionId(rId);
+          setScreen({ name: 'map' });
+        }}
+        onNext={
+          nextTarget
+            ? () => {
+                setLastFocusedRegionId(nextTarget.regionId);
+                setScreen({
+                  name: 'play',
+                  regionId: nextTarget.regionId,
+                  levelNumber: nextTarget.levelNumber,
+                });
+              }
+            : () => {
+                setLastFocusedRegionId(rId);
+                setScreen({ name: 'map' });
+              }
+        }
         onComplete={(stars) => {
           setCompletedPuzzles((prev) => ({
             ...prev,
@@ -140,7 +168,11 @@ function AppRouter(): JSX.Element {
           }));
           const res = completeCurrentLevel(rId, lvlNum);
           if (res.newlyUnlockedSticker !== null) {
+            const nextReg = res.newlyUnlockedSticker < 10 ? ((res.newlyUnlockedSticker + 1) as RegionId) : res.newlyUnlockedSticker;
+            setLastFocusedRegionId(nextReg);
             setUnlockedStickerModal(res.newlyUnlockedSticker);
+          } else {
+            setLastFocusedRegionId(rId);
           }
         }}
       />
@@ -169,6 +201,7 @@ function AppRouter(): JSX.Element {
           }
           onPlayPuzzle={(target) => setScreen({ name: 'puzzle', target })}
           completedPuzzles={completedPuzzles}
+          initialFocusedRegionId={lastFocusedRegionId}
           onOpenStickers={() => setScreen({ name: 'stickers' })}
           onOpenParent={() => setParentGateOpen(true)}
           onSwitchProfile={() => setScreen({ name: 'welcome' })}
@@ -185,6 +218,7 @@ function AppRouter(): JSX.Element {
         }
         onPlayPuzzle={(target) => setScreen({ name: 'puzzle', target })}
         completedPuzzles={completedPuzzles}
+        initialFocusedRegionId={lastFocusedRegionId}
         onOpenStickers={() => setScreen({ name: 'stickers' })}
         onOpenParent={() => setParentGateOpen(true)}
         onSwitchProfile={() => setScreen({ name: 'welcome' })}
@@ -209,8 +243,15 @@ function AppRouter(): JSX.Element {
           setScreen({ name: 'stickers' });
         }}
         onClose={() => {
+          const finishedRegion = unlockedStickerModal;
           setUnlockedStickerModal(null);
-          setScreen({ name: 'map' });
+          if (finishedRegion !== null && finishedRegion < 10) {
+            const nextReg = (finishedRegion + 1) as RegionId;
+            setLastFocusedRegionId(nextReg);
+            setScreen({ name: 'play', regionId: nextReg, levelNumber: 1 });
+          } else {
+            setScreen({ name: 'map' });
+          }
         }}
       />
       <ParentGateModal

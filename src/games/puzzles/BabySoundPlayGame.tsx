@@ -1,4 +1,4 @@
-import { useState, type JSX } from 'react';
+import { useEffect, useRef, useState, type JSX } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Home, RotateCcw, Sparkles, Star, Volume2 } from 'lucide-react';
 import { audioManager } from '../../audio/audioManager';
@@ -10,27 +10,47 @@ export function BabySoundPlayGame({
   level,
   language,
   onExit,
+  onNext,
   onComplete,
 }: {
   level: BabySoundLevelSpec;
   language: Language;
   onExit: () => void;
+  onNext?: () => void;
   onComplete: (starsEarned: number) => void;
 }): JSX.Element {
   const isId = language === 'id';
   const [heardIds, setHeardIds] = useState<string[]>([]);
   const [activeItem, setActiveItem] = useState<BabySoundItem | null>(null);
   const [won, setWon] = useState(false);
+  const speakTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (speakTimerRef.current !== null) {
+        window.clearTimeout(speakTimerRef.current);
+      }
+      audioManager.stopSpeech();
+    };
+  }, []);
 
   const handleTapItem = (item: BabySoundItem) => {
+    if (speakTimerRef.current !== null) {
+      window.clearTimeout(speakTimerRef.current);
+      speakTimerRef.current = null;
+    }
+    audioManager.stopSpeech();
     audioManager.unlock();
     playBabySynthSound(item.synth);
     setActiveItem(item);
-    void audioManager.speak({
-      key: `baby_${item.id}`,
-      text: `${item.label[language]}! ${item.soundWord[language]}`,
-      lang: language,
-    });
+    speakTimerRef.current = window.setTimeout(() => {
+      speakTimerRef.current = null;
+      void audioManager.speak({
+        key: `baby_${item.id}`,
+        text: `${item.label[language]}! ${item.soundWord[language]}`,
+        lang: language,
+      });
+    }, 320);
 
     setHeardIds((prev) => {
       if (prev.includes(item.id)) return prev;
@@ -188,7 +208,7 @@ export function BabySoundPlayGame({
                 </button>
                 <button
                   type="button"
-                  onClick={onExit}
+                  onClick={onNext ?? onExit}
                   className="btn-toy-mint flex-1 py-3.5 rounded-2xl text-base font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
                 >
                   <Sparkles className="w-5 h-5" />

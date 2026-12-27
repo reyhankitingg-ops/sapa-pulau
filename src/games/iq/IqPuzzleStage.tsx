@@ -1051,11 +1051,13 @@ export function IqPuzzleStage({
   puzzle,
   language,
   onExit,
+  onNext,
   onComplete,
 }: {
   puzzle: IqPuzzleSpec;
   language: Language;
   onExit: () => void;
+  onNext?: () => void;
   onComplete: () => void;
 }): JSX.Element {
   const isId = language === 'id';
@@ -1275,7 +1277,7 @@ export function IqPuzzleStage({
                   type="button"
                   onClick={() => {
                     audioManager.playSfx('tap');
-                    onExit();
+                    (onNext ?? onExit)();
                   }}
                   className="btn-toy-mint flex-1 py-3.5 rounded-2xl text-base font-bold cursor-pointer inline-flex items-center justify-center gap-1.5"
                 >
