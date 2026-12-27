@@ -15,6 +15,10 @@ import { SokobanCandiPuzzle } from '../SokobanCandiPuzzle';
 import { SOKOBAN_LEVELS } from '../sokobanLevels';
 import { UntangleRopePuzzle } from '../UntangleRopePuzzle';
 import { UNTANGLE_LEVELS } from '../untangleLevels';
+import { BabySoundPlayGame } from '../BabySoundPlayGame';
+import { BABY_SOUND_LEVELS } from '../babySoundLevels';
+import { WorksheetPuzzleStage } from '../WorksheetPuzzleStage';
+import { WORKSHEET_LEVELS } from '../worksheetLevels';
 import { PullThePinCanvas } from '../PullThePinCanvas';
 import { PULL_THE_PIN_LEVELS } from '../pullThePinLevels';
 import { DrawBridgeCanvas } from '../DrawBridgeCanvas';
@@ -46,12 +50,17 @@ describe('Sapa Pulau 8-Mechanic 2D Puzzle Suite & 50/100 Level Coverage', () => 
     }
   });
 
-  it('provides diverse featured puzzle modes for every age tier (5 for 1-2, 8 for 3-10)', () => {
-    expect(getFeaturedPuzzlesForTier('1-2')).toHaveLength(5);
-    expect(getFeaturedPuzzlesForTier('3-4')).toHaveLength(8);
-    expect(getFeaturedPuzzlesForTier('5-6')).toHaveLength(8);
-    expect(getFeaturedPuzzlesForTier('7-8')).toHaveLength(8);
-    expect(getFeaturedPuzzlesForTier('9-10')).toHaveLength(8);
+  it('provides baby-safe sound games for ages 1-2 (NO Cut the Rope) and worksheets + puzzles for ages 3-10', () => {
+    const t12 = getFeaturedPuzzlesForTier('1-2');
+    expect(t12).toHaveLength(4);
+    expect(t12.some((c) => c.kind === 'cut-the-rope')).toBe(false);
+    expect(t12.some((c) => c.kind === 'baby-sound')).toBe(true);
+
+    for (const tier of ['3-4', '5-6', '7-8', '9-10'] as const) {
+      const list = getFeaturedPuzzlesForTier(tier);
+      expect(list).toHaveLength(10);
+      expect(list.some((c) => c.kind === 'worksheet')).toBe(true);
+    }
   });
 
   it('guarantees every SlideBoat level has zero overlaps, stays in bounds, and is mathematically solvable via BFS', () => {
@@ -160,5 +169,30 @@ describe('Sapa Pulau 8-Mechanic 2D Puzzle Suite & 50/100 Level Coverage', () => 
     );
     expect(screen.getByTestId('draw-bridge-canvas')).toBeInTheDocument();
     r6.unmount();
+
+    // 7. BabySoundPlayGame (ages 1-2 animal & car sounds)
+    const r7 = render(
+      <BabySoundPlayGame
+        level={BABY_SOUND_LEVELS[0]}
+        language="id"
+        onExit={onExit}
+        onComplete={onComplete}
+      />
+    );
+    expect(screen.getByTestId('baby-sound-board')).toBeInTheDocument();
+    await user.click(screen.getByText('Kucing'));
+    r7.unmount();
+
+    // 8. WorksheetPuzzleStage (ages 3-10 counting, matching, shadow, maze)
+    const r8 = render(
+      <WorksheetPuzzleStage
+        level={WORKSHEET_LEVELS[0]}
+        language="id"
+        onExit={onExit}
+        onComplete={onComplete}
+      />
+    );
+    expect(screen.getByText(/Berapa jumlah Pisang/i)).toBeInTheDocument();
+    r8.unmount();
   });
 });

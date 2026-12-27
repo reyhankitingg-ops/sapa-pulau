@@ -316,12 +316,12 @@ export function IslandMapPage({
             };
             return (
               <div className="flex flex-col items-center gap-2">
-                <div className="flex items-center justify-center gap-3 w-full max-w-md mx-auto">
+                <div className="flex items-center justify-center gap-2 sm:gap-3 w-full max-w-md mx-auto">
                   <button
                     type="button"
                     data-testid="age-switch-prev"
                     onClick={() => switchTier(-1)}
-                    className="btn-toy-cloud w-13 h-13 rounded-2xl flex items-center justify-center cursor-pointer shrink-0"
+                    className="btn-toy-cloud w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer shrink-0 relative z-10"
                     aria-label={isId ? 'Usia sebelumnya' : 'Previous age group'}
                   >
                     <ChevronLeft className="w-7 h-7 text-[#1F2E3D]" />
@@ -332,7 +332,7 @@ export function IslandMapPage({
                     initial={{ scale: 0.9, opacity: 0.4 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-                    className="flex-1 px-5 py-2.5 rounded-3xl border-4 border-white text-center"
+                    className="flex-1 min-w-0 px-3 sm:px-5 py-2.5 rounded-3xl border-4 border-white text-center overflow-hidden"
                     style={{
                       backgroundColor: currentTab.color,
                       color: currentTab.tier === '3-4' ? '#2B2108' : '#FFFFFF',
@@ -340,12 +340,12 @@ export function IslandMapPage({
                     }}
                   >
                     <div
-                      className="text-lg sm:text-xl font-bold leading-tight"
+                      className="text-base sm:text-xl font-bold leading-tight truncate"
                       style={{ fontFamily: 'var(--font-display)' }}
                     >
                       {currentTab.label[language]}
                     </div>
-                    <div className="text-xs font-bold opacity-90">
+                    <div className="text-[11px] sm:text-xs font-bold opacity-90 truncate">
                       {currentTab.worldName[language]}
                     </div>
                   </motion.div>
@@ -354,7 +354,7 @@ export function IslandMapPage({
                     type="button"
                     data-testid="age-switch-next"
                     onClick={() => switchTier(1)}
-                    className="btn-toy-cloud w-13 h-13 rounded-2xl flex items-center justify-center cursor-pointer shrink-0"
+                    className="btn-toy-cloud w-12 h-12 rounded-2xl flex items-center justify-center cursor-pointer shrink-0 relative z-10"
                     aria-label={isId ? 'Usia berikutnya' : 'Next age group'}
                   >
                     <ChevronRight className="w-7 h-7 text-[#1F2E3D]" />
@@ -392,11 +392,7 @@ export function IslandMapPage({
         {/* 10 Wilayah Nusantara Game-Style Left/Right Island Switcher */}
         <section
           aria-label={isId ? 'Daftar 10 Wilayah Nusantara' : '10 Nusantara Regions'}
-          className="rounded-[30px] p-4 sm:p-5 border-4 border-white shadow-xl space-y-3"
-          style={{
-            backgroundColor: 'rgba(255, 255, 255, 0.93)',
-            backdropFilter: 'blur(8px)',
-          }}
+          className="surface-storybook rounded-[30px] p-4 sm:p-5 border-4 border-white space-y-3"
         >
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div>
@@ -431,15 +427,15 @@ export function IslandMapPage({
 
             return (
               <div className="flex flex-col items-center gap-3">
-                <div className="flex items-center justify-center gap-2.5 sm:gap-4 w-full max-w-xl mx-auto">
+                <div className="flex items-center justify-center gap-1.5 sm:gap-4 w-full max-w-xl mx-auto">
                   <button
                     type="button"
                     data-testid="region-switch-prev"
                     onClick={() => switchRegion(-1)}
-                    className="btn-toy-cloud w-12 h-12 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center cursor-pointer shrink-0"
+                    className="btn-toy-cloud w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center cursor-pointer shrink-0 relative z-10"
                     aria-label={isId ? 'Pulau sebelumnya' : 'Previous island'}
                   >
-                    <ChevronLeft className="w-7 h-7 text-[#1F2E3D]" />
+                    <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7 text-[#1F2E3D]" />
                   </button>
 
                   <motion.button
@@ -449,7 +445,7 @@ export function IslandMapPage({
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ type: 'spring', stiffness: 300, damping: 22 }}
                     onClick={() => handleRegionClick(activeRegion.id)}
-                    className="flex-1 flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-3xl border-3 transition-transform active:scale-[0.98] cursor-pointer text-left"
+                    className="flex-1 min-w-0 overflow-hidden flex items-center justify-between gap-2 sm:gap-3 p-2.5 sm:p-4 rounded-3xl border-3 transition-transform active:scale-[0.98] cursor-pointer text-left"
                     style={{
                       backgroundColor: unlocked ? '#F3FAFF' : '#EDF3F7',
                       borderColor: hasSticker
@@ -459,26 +455,26 @@ export function IslandMapPage({
                           : '#CBDCE6',
                     }}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                       <div className={unlocked ? 'shrink-0' : 'shrink-0 grayscale opacity-65'}>
                         <NusantaraArt
                           artKey={activeRegion.stickerAudioKey}
-                          className="w-14 h-14 sm:w-16 sm:h-16"
+                          className="w-11 h-11 sm:w-16 sm:h-16"
                         />
                       </div>
-                      <div className="min-w-0">
-                        <div className="text-[11px] font-bold text-[#0E7994]">
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[10px] sm:text-[11px] font-bold text-[#0E7994]">
                           {isId
                             ? `Pulau ${activeRegion.id} dari 10`
                             : `Island ${activeRegion.id} of 10`}
                         </div>
                         <div
-                          className="text-base sm:text-lg font-bold text-[#1F2E3D] truncate"
+                          className="text-sm sm:text-lg font-bold text-[#1F2E3D] truncate"
                           style={{ fontFamily: 'var(--font-display)' }}
                         >
                           {activeRegion.name[language]}
                         </div>
-                        <div className="text-xs font-bold text-[#4F657A] flex items-center gap-1.5 mt-0.5">
+                        <div className="text-[11px] sm:text-xs font-bold text-[#4F657A] flex items-center gap-1.5 mt-0.5">
                           {unlocked ? (
                             <>
                               <span>
@@ -498,7 +494,7 @@ export function IslandMapPage({
                     </div>
 
                     <span
-                      className={`shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center gap-1 ${
+                      className={`shrink-0 px-2.5 sm:px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center gap-1 ${
                         unlocked ? 'btn-toy-coral' : 'bg-[#D6E3EC] text-[#5B7285]'
                       }`}
                       style={{ fontFamily: 'var(--font-display)' }}
@@ -506,7 +502,7 @@ export function IslandMapPage({
                       {unlocked ? (
                         <>
                           <Play className="w-3.5 h-3.5 fill-current" />
-                          <span>{isId ? 'Buka' : 'Open'}</span>
+                          <span className="hidden sm:inline">{isId ? 'Buka' : 'Open'}</span>
                         </>
                       ) : (
                         <Lock className="w-4 h-4" />
@@ -518,10 +514,10 @@ export function IslandMapPage({
                     type="button"
                     data-testid="region-switch-next"
                     onClick={() => switchRegion(1)}
-                    className="btn-toy-cloud w-12 h-12 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center cursor-pointer shrink-0"
+                    className="btn-toy-cloud w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center cursor-pointer shrink-0 relative z-10"
                     aria-label={isId ? 'Pulau berikutnya' : 'Next island'}
                   >
-                    <ChevronRight className="w-7 h-7 text-[#1F2E3D]" />
+                    <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7 text-[#1F2E3D]" />
                   </button>
                 </div>
 

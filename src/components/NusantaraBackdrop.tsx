@@ -212,15 +212,29 @@ export function NusantaraBackdrop({
         </pattern>
       </defs>
 
-      {/* Sky Gradient + Subtle Batik Kawung Air Texture */}
+      {/* Sunlit Warm Tropical Haze + Batik Kawung Air Texture */}
       <rect width="1200" height="760" fill={`url(#${gradId})`} />
       <rect width="1200" height="440" fill={`url(#${kawungId})`} />
 
-      {/* Warm Tropical Sun with Batik-style scalloped halo */}
+      {/* Warm Tropical Sun with soft atmospheric rays & shimmering scalloped halo */}
       <g transform="translate(1030, 108)">
-        <circle r="76" fill={p.sun} opacity="0.22" />
-        <circle r="54" fill={p.sun} opacity="0.4" />
+        <circle r="118" fill={p.sun} opacity="0.12" />
+        <circle r="86" fill={p.sun} opacity="0.2" />
+        <circle r="58" fill={p.sun} opacity="0.38" />
         <circle r="38" fill={p.sun} />
+      </g>
+
+      {/* Soaring Tropical Sea Birds (Cenderawasih / Walet silhouette) */}
+      <g fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" opacity="0.72">
+        <path d="M290 165 Q300 153 310 165 Q320 153 330 165">
+          <animateTransform attributeName="transform" type="translate" values="0 0; 28 -10; 0 0" dur="9s" repeatCount="indefinite" />
+        </path>
+        <path d="M342 182 Q349 173 356 182 Q363 173 370 182">
+          <animateTransform attributeName="transform" type="translate" values="0 0; 24 -8; 0 0" dur="10.5s" repeatCount="indefinite" />
+        </path>
+        <path d="M845 152 Q854 142 863 152 Q872 142 881 152">
+          <animateTransform attributeName="transform" type="translate" values="0 0; -22 -6; 0 0" dur="11s" repeatCount="indefinite" />
+        </path>
       </g>
 
       {/* Stylized Cirebon Batik Mega Mendung Clouds (drifting softly via CSS-free SVG animateTransform) */}
@@ -289,8 +303,13 @@ export function NusantaraBackdrop({
         />
       </g>
 
-      {/* Sparkling Nusantara Sea Band */}
+      {/* Sparkling Nusantara Sea Band with golden sun reflection shimmer */}
       <rect x="0" y="510" width="1200" height="250" fill={`url(#${seaId})`} />
+      <g fill={p.sun} opacity="0.22">
+        <ellipse cx="1030" cy="530" rx="68" ry="6" />
+        <ellipse cx="1030" cy="548" rx="48" ry="5" />
+        <ellipse cx="1030" cy="566" rx="30" ry="4" />
+      </g>
       {/* Gentle animated sea wave ripples */}
       <g stroke="#8EE8FF" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.45">
         <path d="M60 560 Q105 550 150 560 T240 560">
@@ -439,16 +458,39 @@ export function NusantaraBackdrop({
         </g>
       </g>
 
-      {/* Foreground Warm Batik Truntum / Tumpal Bottom Cultural Strip */}
-      <g transform="translate(0, 690)">
-        <rect width="1200" height="70" fill="#1F6F54" />
+      {/* Foreground Warm Woven Batik Tumpal & Songket Gold Bottom Strip */}
+      <g transform="translate(0, 686)">
+        <rect width="1200" height="74" fill="#185B45" />
+        <rect width="1200" height="6" fill="#F5C84C" opacity="0.82" />
         <path
-          d="M0 0 L30 20 L60 0 L90 20 L120 0 L150 20 L180 0 L210 20 L240 0 L270 20 L300 0 L330 20 L360 0 L390 20 L420 0 L450 20 L480 0 L510 20 L540 0 L570 20 L600 0 L630 20 L660 0 L690 20 L720 0 L750 20 L780 0 L810 20 L840 0 L870 20 L900 0 L930 20 L960 0 L990 20 L1020 0 L1050 20 L1080 0 L1110 20 L1140 0 L1170 20 L1200 0"
+          d="M0 12 L30 34 L60 12 L90 34 L120 12 L150 34 L180 12 L210 34 L240 12 L270 34 L300 12 L330 34 L360 12 L390 34 L420 12 L450 34 L480 12 L510 34 L540 12 L570 34 L600 12 L630 34 L660 12 L690 34 L720 12 L750 34 L780 12 L810 34 L840 12 L870 34 L900 12 L930 34 L960 12 L990 34 L1020 12 L1050 34 L1080 12 L1110 34 L1140 12 L1170 34 L1200 12"
           fill="none"
           stroke="#F5C84C"
           strokeWidth="4"
-          opacity="0.65"
+          opacity="0.72"
         />
+        <g fill="#FFE066" opacity="0.32">
+          <circle cx="30" cy="52" r="4" />
+          <circle cx="90" cy="52" r="4" />
+          <circle cx="150" cy="52" r="4" />
+          <circle cx="210" cy="52" r="4" />
+          <circle cx="270" cy="52" r="4" />
+          <circle cx="330" cy="52" r="4" />
+          <circle cx="390" cy="52" r="4" />
+          <circle cx="450" cy="52" r="4" />
+          <circle cx="510" cy="52" r="4" />
+          <circle cx="570" cy="52" r="4" />
+          <circle cx="630" cy="52" r="4" />
+          <circle cx="690" cy="52" r="4" />
+          <circle cx="750" cy="52" r="4" />
+          <circle cx="810" cy="52" r="4" />
+          <circle cx="870" cy="52" r="4" />
+          <circle cx="930" cy="52" r="4" />
+          <circle cx="990" cy="52" r="4" />
+          <circle cx="1050" cy="52" r="4" />
+          <circle cx="1110" cy="52" r="4" />
+          <circle cx="1170" cy="52" r="4" />
+        </g>
       </g>
     </svg>
   );

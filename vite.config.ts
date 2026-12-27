@@ -11,9 +11,9 @@ export default defineConfig({
     cloudflare(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/*.svg', 'art/3d/*.jpg', 'audio/**/*.mp3'],
+      includeAssets: ['icons/*.svg', 'art/3d/*.jpg', 'audio/**/*.{mp3,wav}'],
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2,mp3}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2,mp3,wav}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallbackDenylist: [/^\/api\//],
       },
@@ -21,8 +21,8 @@ export default defineConfig({
         name: 'Sapa Pulau',
         short_name: 'Sapa Pulau',
         description: 'Main Tenang, Kenal Indonesia',
-        theme_color: '#FAF6EE',
-        background_color: '#FAF6EE',
+        theme_color: '#1E9FF2',
+        background_color: '#E7F6FF',
         display: 'standalone',
         icons: [
           {

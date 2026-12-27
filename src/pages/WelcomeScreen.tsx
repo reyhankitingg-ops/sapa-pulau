@@ -77,7 +77,7 @@ export function WelcomeScreen({
 
   return (
     <main
-      className="relative min-h-[100dvh] w-full flex flex-col items-center justify-between px-4 py-5 sm:px-6 overflow-hidden"
+      className="relative min-h-[100dvh] w-full flex flex-col items-center justify-between px-4 py-5 sm:px-6 overflow-x-hidden overflow-y-auto"
       style={{
         background:
           'linear-gradient(180deg, #5CC8FF 0%, #9EE2FF 42%, #47C5D6 72%, #1CA3BE 100%)',
@@ -85,7 +85,7 @@ export function WelcomeScreen({
       }}
     >
       {/* Rich Nusantara Cultural Scenery (Rumah Gadang, Borobudur, Pura Bali, Perahu Pinisi, Batik) */}
-      <NusantaraBackdrop scene="archipelago-hub" className="absolute inset-0 w-full h-full pointer-events-none" />
+      <NusantaraBackdrop scene="archipelago-hub" className="fixed inset-0 w-full h-full pointer-events-none" />
 
       {/* Top Bar: Glossy Bilingual Pill */}
       <header className="relative z-10 w-full max-w-2xl flex items-center justify-between">
@@ -139,12 +139,7 @@ export function WelcomeScreen({
         initial={{ opacity: 0, y: 14, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
-        className="relative z-10 w-full max-w-2xl my-4 rounded-[34px] p-5 sm:p-8 border-4 border-white"
-        style={{
-          backgroundColor: 'rgba(255, 255, 255, 0.94)',
-          boxShadow: '0 22px 48px rgba(14, 73, 94, 0.25)',
-          backdropFilter: 'blur(10px)',
-        }}
+        className="surface-storybook relative z-10 w-full max-w-2xl my-4 rounded-[34px] p-5 sm:p-8 border-4 border-white"
       >
         <div className="flex flex-col items-center text-center mb-5">
           <div className="flex items-center justify-center gap-3 mb-2">

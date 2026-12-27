@@ -9,9 +9,13 @@ import { DRAW_BRIDGE_LEVELS, type DrawBridgeLevelSpec } from '../games/puzzles/d
 import { WATER_SORT_LEVELS, type WaterSortLevelSpec } from '../games/puzzles/waterSortLevels';
 import { SOKOBAN_LEVELS, type SokobanLevelSpec } from '../games/puzzles/sokobanLevels';
 import { UNTANGLE_LEVELS, type UntangleLevelSpec } from '../games/puzzles/untangleLevels';
+import { BABY_SOUND_LEVELS, type BabySoundLevelSpec } from '../games/puzzles/babySoundLevels';
+import { WORKSHEET_LEVELS, type WorksheetLevelSpec } from '../games/puzzles/worksheetLevels';
 import type { CanvasNusantaraTheme } from '../games/puzzles/nusantaraCanvasArt';
 
 export type PuzzleMechanicKind =
+  | 'baby-sound'
+  | 'worksheet'
   | 'cut-the-rope'
   | 'pull-the-pin'
   | 'slide-boat'
@@ -47,6 +51,16 @@ export const MECHANIC_META: Record<
     gradient: string;
   }
 > = {
+  'baby-sound': {
+    emoji: '🔊',
+    label: { id: 'Suara & Musik', en: 'Sounds & Music' },
+    gradient: 'linear-gradient(145deg, #FF9F43 0%, #EE5A24 100%)',
+  },
+  worksheet: {
+    emoji: '📝',
+    label: { id: 'Lembar Kerja', en: 'Worksheet' },
+    gradient: 'linear-gradient(145deg, #26C281 0%, #168E5C 100%)',
+  },
   'cut-the-rope': {
     emoji: '✂️',
     label: { id: 'Potong Tali', en: 'Cut the Rope' },
@@ -183,7 +197,69 @@ function pickByTier<T extends { ageTier: AgeTier }>(
 
 /** Curated diverse 2D puzzle lineup displayed directly on the Hub for each Age Tier */
 export function getFeaturedPuzzlesForTier(ageTier: AgeTier): FeaturedPuzzleCard[] {
+  // Ages 1-2 (Babies/Toddlers): ONLY gentle sound play (animals, cars, forest) + Wake the Sun!
+  // NO Cut the Rope, pins, blocks, or complex puzzles!
+  if (ageTier === '1-2') {
+    const cards: FeaturedPuzzleCard[] = BABY_SOUND_LEVELS.map((bs) => ({
+      target: { kind: 'baby-sound', id: bs.id },
+      kind: 'baby-sound',
+      emoji: bs.category === 'vehicles' ? '🚗' : '🐱',
+      badge: bs.category === 'vehicles' ? { id: 'Suara Mobil', en: 'Car Sounds' } : { id: 'Suara Hewan', en: 'Animal Sounds' },
+      title: bs.title,
+      subtitle: bs.subtitle,
+      gradient: bs.category === 'vehicles'
+        ? 'linear-gradient(145deg, #29B6F6 0%, #0B7DB3 100%)'
+        : 'linear-gradient(145deg, #FF9F43 0%, #EE5A24 100%)',
+      buttonText: { id: 'Dengar Suara!', en: 'Play Sounds!' },
+    }));
+    const sun = IQ_PUZZLE_LEVELS.find((p) => p.id === 'iq-1-2-sun') ?? IQ_PUZZLE_LEVELS[0];
+    cards.push({
+      target: { kind: 'iq-puzzle', id: sun.id },
+      kind: 'iq-puzzle',
+      emoji: '☀️',
+      badge: { id: 'Main Ceria', en: 'Gentle Play' },
+      title: sun.title,
+      subtitle: sun.question,
+      gradient: 'linear-gradient(145deg, #FFD43B 0%, #F08C00 100%)',
+      buttonText: { id: 'Main Yuk!', en: 'Let’s Play!' },
+    });
+    return cards;
+  }
+
   const cards: FeaturedPuzzleCard[] = [];
+
+  // Interactive Worksheet highlights (counting, food match, shadow match, maze) for ages 3-10!
+  const wsMatch = pickByTier(
+    WORKSHEET_LEVELS.filter((w) => w.kind === 'food-match' || w.kind === 'shadow-match'),
+    ageTier,
+    0
+  );
+  cards.push({
+    target: { kind: 'worksheet', id: wsMatch.id },
+    kind: 'worksheet',
+    emoji: wsMatch.kind === 'food-match' ? '🥕' : '🌑',
+    badge: MECHANIC_META.worksheet.label,
+    title: wsMatch.title,
+    subtitle: wsMatch.prompt,
+    gradient: MECHANIC_META.worksheet.gradient,
+    buttonText: { id: 'Kerjakan!', en: 'Start Sheet!' },
+  });
+
+  const wsCountOrMaze = pickByTier(
+    WORKSHEET_LEVELS.filter((w) => w.kind === 'count' || w.kind === 'maze'),
+    ageTier,
+    0
+  );
+  cards.push({
+    target: { kind: 'worksheet', id: wsCountOrMaze.id },
+    kind: 'worksheet',
+    emoji: wsCountOrMaze.kind === 'count' ? '🔢' : '🧭',
+    badge: wsCountOrMaze.kind === 'count' ? { id: 'Menghitung', en: 'Counting' } : { id: 'Cari Jalan', en: 'Maze' },
+    title: wsCountOrMaze.title,
+    subtitle: wsCountOrMaze.prompt,
+    gradient: 'linear-gradient(145deg, #20B2AA 0%, #117A74 100%)',
+    buttonText: { id: 'Main Yuk!', en: 'Play Sheet!' },
+  });
 
   const ctr = pickByTier(CUT_THE_ROPE_LEVELS, ageTier, 0);
   cards.push({
@@ -233,44 +309,41 @@ export function getFeaturedPuzzlesForTier(ageTier: AgeTier): FeaturedPuzzleCard[
     buttonText: { id: 'Gambar Bambu!', en: 'Draw Bridge!' },
   });
 
-  // Ages 3-10 get Juice Sort, Sokoban Push, and Untangle Kites too!
-  if (ageTier !== '1-2') {
-    const juice = pickByTier(WATER_SORT_LEVELS, ageTier, 0);
-    cards.push({
-      target: { kind: 'water-sort', id: juice.id },
-      kind: 'water-sort',
-      emoji: MECHANIC_META['water-sort'].emoji,
-      badge: MECHANIC_META['water-sort'].label,
-      title: juice.title,
-      subtitle: juice.hint,
-      gradient: MECHANIC_META['water-sort'].gradient,
-      buttonText: { id: 'Tuang Jus!', en: 'Sort Juice!' },
-    });
+  const juice = pickByTier(WATER_SORT_LEVELS, ageTier, 0);
+  cards.push({
+    target: { kind: 'water-sort', id: juice.id },
+    kind: 'water-sort',
+    emoji: MECHANIC_META['water-sort'].emoji,
+    badge: MECHANIC_META['water-sort'].label,
+    title: juice.title,
+    subtitle: juice.hint,
+    gradient: MECHANIC_META['water-sort'].gradient,
+    buttonText: { id: 'Tuang Jus!', en: 'Sort Juice!' },
+  });
 
-    const soko = pickByTier(SOKOBAN_LEVELS, ageTier, 0);
-    cards.push({
-      target: { kind: 'sokoban', id: soko.id },
-      kind: 'sokoban',
-      emoji: MECHANIC_META.sokoban.emoji,
-      badge: MECHANIC_META.sokoban.label,
-      title: soko.title,
-      subtitle: soko.hint,
-      gradient: MECHANIC_META.sokoban.gradient,
-      buttonText: { id: 'Dorong Peti!', en: 'Push Chest!' },
-    });
+  const soko = pickByTier(SOKOBAN_LEVELS, ageTier, 0);
+  cards.push({
+    target: { kind: 'sokoban', id: soko.id },
+    kind: 'sokoban',
+    emoji: MECHANIC_META.sokoban.emoji,
+    badge: MECHANIC_META.sokoban.label,
+    title: soko.title,
+    subtitle: soko.hint,
+    gradient: MECHANIC_META.sokoban.gradient,
+    buttonText: { id: 'Dorong Peti!', en: 'Push Chest!' },
+  });
 
-    const untangle = pickByTier(UNTANGLE_LEVELS, ageTier, 0);
-    cards.push({
-      target: { kind: 'untangle', id: untangle.id },
-      kind: 'untangle',
-      emoji: MECHANIC_META.untangle.emoji,
-      badge: MECHANIC_META.untangle.label,
-      title: untangle.title,
-      subtitle: untangle.hint,
-      gradient: MECHANIC_META.untangle.gradient,
-      buttonText: { id: 'Urai Tali!', en: 'Untangle!' },
-    });
-  }
+  const untangle = pickByTier(UNTANGLE_LEVELS, ageTier, 0);
+  cards.push({
+    target: { kind: 'untangle', id: untangle.id },
+    kind: 'untangle',
+    emoji: MECHANIC_META.untangle.emoji,
+    badge: MECHANIC_META.untangle.label,
+    title: untangle.title,
+    subtitle: untangle.hint,
+    gradient: MECHANIC_META.untangle.gradient,
+    buttonText: { id: 'Urai Tali!', en: 'Untangle!' },
+  });
 
   const iq = pickByTier(IQ_PUZZLE_LEVELS, ageTier, 0);
   cards.push({
@@ -291,31 +364,23 @@ export function getFeaturedPuzzlesForTier(ageTier: AgeTier): FeaturedPuzzleCard[
  * Rotational mechanic schedule across each Nusantara Island's 5 levels (ages 1-4)
  * or 10 levels (ages 5-10) so NO two consecutive levels ever repeat the same mechanic!
  */
-const ISLAND_SCHEDULE_TODDLER: readonly PuzzleMechanicKind[] = [
-  'cut-the-rope',
-  'pull-the-pin',
-  'slide-boat',
-  'draw-bridge',
-  'iq-puzzle',
-];
-
 const ISLAND_SCHEDULE_PRESCHOOL: readonly PuzzleMechanicKind[] = [
+  'worksheet',
   'cut-the-rope',
+  'worksheet',
   'slide-boat',
   'pull-the-pin',
-  'draw-bridge',
-  'water-sort',
 ];
 
 const ISLAND_SCHEDULE_OLDER: readonly PuzzleMechanicKind[] = [
   'cut-the-rope',
-  'slide-boat',
+  'worksheet',
   'pull-the-pin',
-  'draw-bridge',
+  'slide-boat',
   'water-sort',
+  'worksheet',
   'sokoban',
   'untangle',
-  'iq-puzzle',
   'cut-the-rope',
   'pull-the-pin',
 ];
@@ -325,18 +390,19 @@ export function getMechanicForIslandLevel(
   regionId: RegionId,
   levelNumber: number
 ): PuzzleMechanicKind {
+  if (ageTier === '1-2') {
+    return (levelNumber + regionId) % 2 === 0 ? 'baby-sound' : 'iq-puzzle';
+  }
   const schedule =
-    ageTier === '1-2'
-      ? ISLAND_SCHEDULE_TODDLER
-      : ageTier === '3-4'
-        ? ISLAND_SCHEDULE_PRESCHOOL
-        : ISLAND_SCHEDULE_OLDER;
+    ageTier === '3-4' ? ISLAND_SCHEDULE_PRESCHOOL : ISLAND_SCHEDULE_OLDER;
   // Offset subtly per island so every island starts fresh!
   const idx = (levelNumber - 1 + (regionId - 1)) % schedule.length;
   return schedule[idx];
 }
 
 export type ResolvedPuzzleSpec =
+  | { kind: 'baby-sound'; spec: BabySoundLevelSpec }
+  | { kind: 'worksheet'; spec: WorksheetLevelSpec }
   | { kind: 'cut-the-rope'; spec: CutTheRopeLevelSpec }
   | { kind: 'pull-the-pin'; spec: PullThePinLevelSpec }
   | { kind: 'slide-boat'; spec: SlideBoatLevelSpec }
@@ -378,6 +444,29 @@ export function resolveIslandLevelPuzzle(
   });
 
   switch (kind) {
+    case 'baby-sound': {
+      const base = BABY_SOUND_LEVELS[(regionId - 1 + occurrenceInIsland) % BABY_SOUND_LEVELS.length];
+      return {
+        kind,
+        spec: {
+          ...base,
+          id: `${ageTier}-r${regionId}-l${levelNumber}-${base.id}`,
+          title: tagTitle(base.title),
+        },
+      };
+    }
+    case 'worksheet': {
+      const base = pickByTier(WORKSHEET_LEVELS, ageTier, variantOffset);
+      return {
+        kind,
+        spec: {
+          ...base,
+          id: `${ageTier}-r${regionId}-l${levelNumber}-${base.id}`,
+          scene,
+          title: tagTitle(base.title),
+        },
+      };
+    }
     case 'cut-the-rope': {
       // Pick distinct tier level for 1st vs 2nd occurrence; vary across full tier pool!
       const tierPool = CUT_THE_ROPE_LEVELS.filter((l) => l.ageTier === ageTier);
@@ -489,6 +578,14 @@ export function resolveIslandLevelPuzzle(
 
 export function resolvePuzzleTarget(target: PuzzleLaunchTarget): ResolvedPuzzleSpec | null {
   switch (target.kind) {
+    case 'baby-sound': {
+      const spec = BABY_SOUND_LEVELS.find((l) => l.id === target.id);
+      return spec ? { kind: 'baby-sound', spec } : null;
+    }
+    case 'worksheet': {
+      const spec = WORKSHEET_LEVELS.find((l) => l.id === target.id);
+      return spec ? { kind: 'worksheet', spec } : null;
+    }
     case 'cut-the-rope': {
       const spec = CUT_THE_ROPE_LEVELS.find((l) => l.id === target.id);
       return spec ? { kind: 'cut-the-rope', spec } : null;

@@ -13,6 +13,7 @@ import {
 } from './engine/nusantaraPuzzleCatalog';
 import { ParentGateModal } from './components/ParentGateModal';
 import { GentleSleepOverlay } from './components/GentleSleepOverlay';
+import { StickerUnlockModal } from './components/StickerUnlockModal';
 import { getLevelsPerRegion } from './engine/levelGenerator';
 import type { AppState, RegionId } from './types/game';
 
@@ -37,6 +38,7 @@ function AppRouter(): JSX.Element {
     state.profiles.length > 0 && activeProfile ? { name: 'map' } : { name: 'welcome' },
   );
   const [parentGateOpen, setParentGateOpen] = useState(false);
+  const [unlockedStickerModal, setUnlockedStickerModal] = useState<RegionId | null>(null);
   const [completedPuzzles, setCompletedPuzzles] = useState<Record<string, number>>({});
 
   // Pause daily play timer inside Parent Corner, Welcome Screen, or while Parent Gate is open;
@@ -136,7 +138,10 @@ function AppRouter(): JSX.Element {
             ...prev,
             [resolvedIslandPuzzle.spec.id]: Math.max(prev[resolvedIslandPuzzle.spec.id] ?? 0, stars),
           }));
-          completeCurrentLevel(rId, lvlNum);
+          const res = completeCurrentLevel(rId, lvlNum);
+          if (res.newlyUnlockedSticker !== null) {
+            setUnlockedStickerModal(res.newlyUnlockedSticker);
+          }
         }}
       />
     );
@@ -196,6 +201,18 @@ function AppRouter(): JSX.Element {
           onProfileSwitched={() => setScreen({ name: 'map' })}
         />
       )}
+      <StickerUnlockModal
+        regionId={unlockedStickerModal}
+        language={language}
+        onPlaceOnCanvas={() => {
+          setUnlockedStickerModal(null);
+          setScreen({ name: 'stickers' });
+        }}
+        onClose={() => {
+          setUnlockedStickerModal(null);
+          setScreen({ name: 'map' });
+        }}
+      />
       <ParentGateModal
         open={parentGateOpen}
         language={language}

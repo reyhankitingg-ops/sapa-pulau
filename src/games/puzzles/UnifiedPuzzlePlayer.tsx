@@ -9,6 +9,8 @@ import { DrawBridgeCanvas } from './DrawBridgeCanvas';
 import { WaterSortPuzzle } from './WaterSortPuzzle';
 import { SokobanCandiPuzzle } from './SokobanCandiPuzzle';
 import { UntangleRopePuzzle } from './UntangleRopePuzzle';
+import { BabySoundPlayGame } from './BabySoundPlayGame';
+import { WorksheetPuzzleStage } from './WorksheetPuzzleStage';
 
 export function UnifiedPuzzlePlayer({
   resolved,
@@ -22,6 +24,24 @@ export function UnifiedPuzzlePlayer({
   onComplete: (starsEarned: number) => void;
 }): JSX.Element {
   switch (resolved.kind) {
+    case 'baby-sound':
+      return (
+        <BabySoundPlayGame
+          level={resolved.spec}
+          language={language}
+          onExit={onExit}
+          onComplete={onComplete}
+        />
+      );
+    case 'worksheet':
+      return (
+        <WorksheetPuzzleStage
+          level={resolved.spec}
+          language={language}
+          onExit={onExit}
+          onComplete={onComplete}
+        />
+      );
     case 'cut-the-rope':
       return (
         <CutTheRopeCanvas

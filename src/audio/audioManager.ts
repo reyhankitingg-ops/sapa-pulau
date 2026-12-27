@@ -246,11 +246,28 @@ export class AudioManager {
         resolve(ok);
       };
 
-      const audio = new Audio(`/audio/${lang}/${key}.mp3`);
+      const candidates = [`/audio/${lang}/${key}.wav`, `/audio/${lang}/${key}.mp3`];
+      let idx = 0;
+      const audio = new Audio();
       this.activeVoiceAudio = audio;
 
       const onEnded = () => finish(true);
-      const onError = () => finish(false);
+      const onError = () => {
+        idx += 1;
+        if (idx < candidates.length && token === this.speechToken) {
+          audio.src = candidates[idx];
+          try {
+            const retry = audio.play();
+            if (retry && typeof retry.catch === 'function') {
+              retry.catch(() => onError());
+            }
+          } catch {
+            onError();
+          }
+          return;
+        }
+        finish(false);
+      };
 
       const cleanup = () => {
         audio.removeEventListener('ended', onEnded);
@@ -276,6 +293,7 @@ export class AudioManager {
       this.activeVoiceCleanup = cancelAndResolve;
       audio.addEventListener('ended', onEnded);
       audio.addEventListener('error', onError);
+      audio.src = candidates[0];
 
       if (token !== this.speechToken) {
         finish(true);
