@@ -39,7 +39,13 @@ function CountWorksheet({
     const wordsId = ['Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh'];
     const wordsEn = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
     const word = isId ? wordsId[next.length - 1] : wordsEn[next.length - 1];
-    if (word) void audioManager.speak({ text: word, lang: isId ? 'id' : 'en' });
+    if (word) {
+      void audioManager.speak({
+        key: `number_${next.length}`,
+        text: word,
+        lang: isId ? 'id' : 'en',
+      });
+    }
   };
 
   const pickAnswer = (num: number) => {

@@ -27,6 +27,7 @@ export function BabySoundPlayGame({
     playBabySynthSound(item.synth);
     setActiveItem(item);
     void audioManager.speak({
+      key: `baby_${item.id}`,
       text: `${item.label[language]}! ${item.soundWord[language]}`,
       lang: language,
     });

@@ -17,6 +17,7 @@ import {
   NusantaraArt,
   getAvatarArtKey,
 } from '../components/illustrations/NusantaraArt';
+import { InstallAppButton } from '../components/InstallAppButton';
 import { NusantaraBackdrop, getSceneForRegion } from '../components/NusantaraBackdrop';
 import { useApp } from '../context/AppContext';
 import { REGIONS, getRegionById } from '../data/regions';
@@ -262,6 +263,8 @@ export function IslandMapPage({
                 {tierProgress.unlockedStickers.length}/10
               </span>
             </button>
+
+            <InstallAppButton language={language} variant="compact" />
 
             <button
               type="button"

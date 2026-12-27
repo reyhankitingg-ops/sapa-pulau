@@ -2,6 +2,7 @@ import { useState, type FormEvent, type JSX } from 'react';
 import { motion } from 'framer-motion';
 import { Plus, Sparkles, ArrowRight } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
+import { InstallAppButton } from '../components/InstallAppButton';
 import { NusantaraBackdrop } from '../components/NusantaraBackdrop';
 import {
   AVATAR_OPTIONS,
@@ -335,10 +336,13 @@ export function WelcomeScreen({
         )}
       </motion.section>
 
-      <footer className="relative z-10 text-xs font-bold text-white/95 drop-shadow">
-        {isId
-          ? 'Sapa Pulau · 100% Offline & Bebas Iklan'
-          : 'Sapa Pulau · 100% Offline & Ad-Free'}
+      <footer className="relative z-10 flex flex-col items-center gap-2 text-xs font-bold text-white/95 drop-shadow">
+        <InstallAppButton language={language} variant="pill" />
+        <span>
+          {isId
+            ? 'Sapa Pulau · 100% Offline & Bebas Iklan'
+            : 'Sapa Pulau · 100% Offline & Ad-Free'}
+        </span>
       </footer>
     </main>
   );

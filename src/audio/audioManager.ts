@@ -246,7 +246,7 @@ export class AudioManager {
         resolve(ok);
       };
 
-      const candidates = [`/audio/${lang}/${key}.wav`, `/audio/${lang}/${key}.mp3`];
+      const candidates = [`/audio/${lang}/${key}.mp3`, `/audio/${lang}/${key}.wav`];
       let idx = 0;
       const audio = new Audio();
       this.activeVoiceAudio = audio;
